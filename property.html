@@ -16,13 +16,14 @@
     <meta name="twitter:title" content="Property | Aurevia">
     <meta name="twitter:description" content="View an approved property listing on Aurevia.">
     <meta name="twitter:image" content="logo-circle.png">
+    <script src="js/theme.js"></script>
     <link rel="stylesheet" href="aurevia.css">
     <link rel="stylesheet" href="app.css">
     <script type="module" src="js/property-page.js"></script>
 </head>
 <body class="app-body">
     <a class="skip-link" href="#property-main">Skip to content</a>
-    <header class="app-header"><a class="brand" href="index.html" aria-label="Aurevia home"><span class="brand-copy"><span class="brand-name">AUREVIA<span class="brand-dot">.</span></span><span class="brand-tagline">Your space, Your future</span></span></a><a class="app-back-link" href="index.html#homes">Back to properties</a></header>
+    <header class="app-header"><a class="brand" href="index.html" aria-label="Aurevia home"><span class="brand-copy"><span class="brand-name">AUREVIA<span class="brand-dot">.</span></span><span class="brand-tagline">Your space, Your future</span></span></a><div class="app-header-actions"><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode"><span class="theme-toggle-icon" aria-hidden="true">☾</span><span class="theme-toggle-label">Dark mode</span></button><a class="app-back-link" href="index.html#homes">Back to properties</a></div></header>
     <main class="property-detail-shell" id="property-main">
         <p class="app-message" id="property-message" role="status" aria-live="polite">Loading property details…</p>
         <article id="property-detail" hidden>

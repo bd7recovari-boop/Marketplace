@@ -19,6 +19,7 @@
     <meta name="twitter:description" content="Find a place to call yours. Discover property across Nigeria with Aurevia.">
     <meta name="twitter:image" content="logo-circle.png">
     <meta name="theme-color" content="#173b31">
+    <script src="js/theme.js"></script>
     <link rel="icon" type="image/png" href="logo-circle.png">
     <meta name="google-site-verification" content="xtizQsyp9TD74wjwT-bYTKkKra7e2RMRV_MgeruCCTA">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,7 +29,6 @@
     <script type="module" src="aurevia.js"></script>
 </head>
 <body>
-    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
         <div class="header-inner">
@@ -40,7 +40,7 @@
                 <a href="#search" data-purpose-link="rent">Rent</a>
                 <a href="#owners">List your property</a>
             </nav>
-            <div class="nav-actions"><a class="nav-search" href="#search" aria-label="Go to property search"><span aria-hidden="true"></span></a><a class="text-button" href="account.html#login">Log in</a><a class="button button-dark button-small" href="account.html#register">Get started</a></div>
+            <div class="nav-actions"><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode"><span class="theme-toggle-icon" aria-hidden="true">☾</span><span class="theme-toggle-label">Dark mode</span></button><a class="nav-search" href="#search" aria-label="Go to property search"><span aria-hidden="true"></span></a><a class="text-button" href="account.html#login">Log in</a><a class="button button-dark button-small" href="account.html#register">Get started</a></div>
         </div>
     </header>
     <main id="main">
@@ -50,7 +50,7 @@
                 <h1 id="hero-title">Your space,<br><em>Your future.</em></h1>
                 <p class="hero-intro">Discover exceptional homes and property opportunities across Nigeria.</p>
             </div>
-            <div class="hero-visual"><img src="estate 2.webp" alt="Aerial view of a residential neighborhood beneath a bright sky" width="612" height="417" decoding="async" fetchpriority="high"><div class="image-caption"><span class="caption-rule"></span><span>Thoughtful living. Timeless spaces.</span></div></div>
+            <div class="hero-visual"><img src="estate 1.avif" alt="Modern home with warm exterior lighting at dusk" width="500" height="330" decoding="async" fetchpriority="high"><div class="image-caption"><span class="caption-rule"></span><span>Thoughtful living. Timeless spaces.</span></div></div>
             <section class="search-section" id="search" aria-label="Search properties">
             <form class="search-form" id="property-search">
                 <input type="hidden" name="purpose" value="sale">

@@ -168,6 +168,94 @@
 	letter-spacing: 3px;
 }
 
+.app-header-actions { display: flex; align-items: center; gap: 14px; }
+
+html[data-theme="dark"] .app-body { background: var(--ivory); color: var(--ink); }
+html[data-theme="dark"] .app-header { border-bottom-color: rgba(255, 255, 255, .13); }
+html[data-theme="dark"] .app-back-link { color: #c0cec5; }
+html[data-theme="dark"] .account-story h1,
+html[data-theme="dark"] .account-content h2,
+html[data-theme="dark"] .dashboard-heading h1,
+html[data-theme="dark"] .dashboard-section h2,
+html[data-theme="dark"] .form-panel h2,
+html[data-theme="dark"] .review-card h3,
+html[data-theme="dark"] .property-detail-heading h1,
+html[data-theme="dark"] .property-detail-price,
+html[data-theme="dark"] .property-detail-columns h2,
+html[data-theme="dark"] .property-fact strong { color: #e7eee9; }
+html[data-theme="dark"] .account-story > p:not(.eyebrow),
+html[data-theme="dark"] .account-intro,
+html[data-theme="dark"] .account-form small,
+html[data-theme="dark"] .account-footnote,
+html[data-theme="dark"] .property-detail-heading p:not(.eyebrow),
+html[data-theme="dark"] .property-detail-columns section > p,
+html[data-theme="dark"] .property-fact span,
+html[data-theme="dark"] .property-contact > p:not(.eyebrow),
+html[data-theme="dark"] .report-listing details > p,
+html[data-theme="dark"] .review-meta,
+html[data-theme="dark"] .review-description,
+html[data-theme="dark"] .dashboard-loader { color: var(--muted); }
+html[data-theme="dark"] .account-story li,
+html[data-theme="dark"] .account-form label,
+html[data-theme="dark"] .listing-form label,
+html[data-theme="dark"] .verification-consent,
+html[data-theme="dark"] .listing-label,
+html[data-theme="dark"] .existing-media-item > span,
+html[data-theme="dark"] .review-address { color: #d7e1da; }
+html[data-theme="dark"] .account-story li,
+html[data-theme="dark"] .account-tabs,
+html[data-theme="dark"] .report-listing { border-color: var(--line); }
+html[data-theme="dark"] .account-panel,
+html[data-theme="dark"] .property-contact,
+html[data-theme="dark"] .form-panel,
+html[data-theme="dark"] .review-card,
+html[data-theme="dark"] .dashboard-table-wrap,
+html[data-theme="dark"] .stats-grid { border-color: var(--line); background: var(--paper); }
+html[data-theme="dark"] .account-tabs button { color: #a9b8ae; }
+html[data-theme="dark"] .account-tabs button[aria-selected="true"] { border-bottom-color: #a9c5b3; color: #dce8df; }
+html[data-theme="dark"] .account-form input,
+html[data-theme="dark"] .account-form select,
+html[data-theme="dark"] .listing-form input,
+html[data-theme="dark"] .listing-form select,
+html[data-theme="dark"] .listing-form textarea,
+html[data-theme="dark"] .report-form input,
+html[data-theme="dark"] .report-form select,
+html[data-theme="dark"] .report-form textarea,
+html[data-theme="dark"] .reject-reason {
+	border-color: var(--line);
+	background: #111a16;
+	color: #e7eee9;
+}
+html[data-theme="dark"] .account-form input:focus,
+html[data-theme="dark"] .account-form select:focus { border-color: #8eb29b; }
+html[data-theme="dark"] .account-text-action,
+html[data-theme="dark"] .inline-link,
+html[data-theme="dark"] .report-sign-in a { color: #bdd7c6; }
+html[data-theme="dark"] .app-message { background: #26352d; color: #e0e9e3; }
+html[data-theme="dark"] .app-message[data-kind="error"],
+html[data-theme="dark"] .listing-error { background: #3a2522; color: #ffd1c9; }
+html[data-theme="dark"] .app-message[data-kind="success"] { background: #20372a; color: #c7efd2; }
+html[data-theme="dark"] .dashboard-button.secondary { border-color: #8fae9a; color: #dce8df; }
+html[data-theme="dark"] .stat-item { border-color: var(--line); }
+html[data-theme="dark"] .stat-label,
+html[data-theme="dark"] .dashboard-table th { color: #a9b8ae; }
+html[data-theme="dark"] .stat-value { color: #e7eee9; }
+html[data-theme="dark"] .dashboard-table td { border-bottom-color: #2b3a31; color: #d7e1da; }
+html[data-theme="dark"] .dashboard-table th { border-bottom-color: var(--line); }
+html[data-theme="dark"] .status-tag { background: #403821; color: #f0d99b; }
+html[data-theme="dark"] .status-tag.approved { background: #20372a; color: #bce3c7; }
+html[data-theme="dark"] .status-tag.rejected { background: #3a2522; color: #ffd1c9; }
+html[data-theme="dark"] .listing-error { border-left-color: #df8375; }
+html[data-theme="dark"] .existing-media-item,
+html[data-theme="dark"] .evidence-list a { border-color: var(--line); }
+html[data-theme="dark"] .review-address { border-top-color: var(--line); }
+html[data-theme="dark"] .property-gallery { background: #26352d; }
+html[data-theme="dark"] .property-gallery img { background: #26352d; }
+html[data-theme="dark"] .property-card-media.is-fallback { background: linear-gradient(135deg, #26352d, #35453b); }
+html[data-theme="dark"] .property-card-media.is-fallback::after { color: #c0cec5; }
+html[data-theme="dark"] .report-listing summary { color: #ffb9ad; }
+html[data-theme="dark"] .report-sign-in { color: #ffb9ad; }
+
 @media (max-width: 700px) {
     .property-detail-shell { width: calc(100% - 32px); padding-top: 24px; }
     .property-detail-heading { align-items: flex-start; flex-direction: column; gap: 12px; }
@@ -176,4 +264,8 @@
     .property-gallery img { min-height: 120px; max-height: 170px; }
     .property-gallery img:first-child { grid-row: auto; max-height: 210px; }
     .property-detail-columns { grid-template-columns: 1fr; gap: 24px; }
+}
+
+@media (max-width: 480px) {
+	.app-header-actions { gap: 8px; }
 }

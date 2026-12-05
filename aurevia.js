@@ -22,7 +22,6 @@ function setPurpose(purpose) {
 function appendPropertyCard(property, image) {
 	const card = document.createElement('a');
 	card.className = 'property-card';
-	if (revealObserver) card.classList.add('reveal');
 	card.href = `property.html?id=${encodeURIComponent(property.id)}`;
 	const media = document.createElement('div');
 	media.className = 'property-card-media';
@@ -116,9 +115,6 @@ async function loadProperties(filters = {}) {
 		}
 		grid.classList.remove('is-loading');
 		grid.append(...properties.map((property) => appendPropertyCard(property, firstImageByProperty.get(property.id))));
-		if (revealObserver) {
-			grid.querySelectorAll('.property-card.reveal').forEach((card) => revealObserver.observe(card));
-		}
 		grid.hidden = false;
 		emptyState.hidden = true;
 		searchFeedback.textContent = `${properties.length} approved ${properties.length === 1 ? 'property' : 'properties'} found.`;
@@ -170,10 +166,9 @@ document.querySelectorAll('[data-purpose-link]').forEach((link) => {
 document.querySelectorAll('[data-focus-field]').forEach((button) => {
 	button.addEventListener('click', () => {
 		const field = searchForm.elements.namedItem(button.dataset.focusField);
-		document.querySelector('#search').scrollIntoView({
-			behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-			block: 'center'
-		});
+			document.querySelector('#search').scrollIntoView({
+				block: 'center'
+			});
 		field.focus({ preventScroll: true });
 	});
 });
@@ -210,17 +205,6 @@ document.querySelectorAll('img[data-fallback]').forEach((image) => {
 	}, { once: true });
 });
 
-const scrollProgress = document.querySelector('#scroll-progress');
-if (scrollProgress) {
-	const updateScrollProgress = () => {
-		const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-		const progress = scrollable > 0 ? Math.min(1, window.scrollY / scrollable) : 0;
-		scrollProgress.style.transform = `scaleX(${progress})`;
-	};
-	window.addEventListener('scroll', updateScrollProgress, { passive: true });
-	updateScrollProgress();
-}
-
 const backToTop = document.querySelector('#back-to-top');
 if (backToTop) {
 	const updateBackToTop = () => {
@@ -228,29 +212,14 @@ if (backToTop) {
 	};
 	window.addEventListener('scroll', updateBackToTop, { passive: true });
 	backToTop.addEventListener('click', () => {
-		window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+		window.scrollTo({ top: 0 });
 	});
 	updateBackToTop();
 }
 
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-let revealObserver;
-
-if (!reduceMotion) {
+const topLevelReduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!topLevelReduceMotion) {
 	document.documentElement.classList.add('motion-ready');
-	revealObserver = new IntersectionObserver((entries, observer) => {
-		entries.forEach((entry) => {
-			if (!entry.isIntersecting) return;
-			entry.target.classList.add('is-visible');
-			observer.unobserve(entry.target);
-		});
-	}, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
-
-	document.querySelectorAll('.discover-title, .section-heading, .listings-empty, .how-intro, .step, .owners-image, .owners-copy')
-		.forEach((element) => {
-			element.classList.add('reveal');
-			revealObserver.observe(element);
-		});
 }
 
 const configuredSupabase = await getSupabase();
@@ -258,4 +227,164 @@ if (configuredSupabase) {
 	await loadProperties();
 } else {
 	searchFeedback.textContent = 'Marketplace setup is in progress. Search will activate when the backend is connected.';
+}
+
+if (!topLevelReduceMotion) {
+	const scrollProgress = document.createElement('div');
+	scrollProgress.className = 'scroll-progress';
+	scrollProgress.setAttribute('aria-hidden', 'true');
+	document.body.prepend(scrollProgress);
+
+	const cursorOrb = document.createElement('div');
+	cursorOrb.className = 'motion-orb';
+	cursorOrb.setAttribute('aria-hidden', 'true');
+	document.body.append(cursorOrb);
+
+	const atmosphere = document.createElement('div');
+	atmosphere.className = 'motion-atmosphere';
+	atmosphere.setAttribute('aria-hidden', 'true');
+	for (let index = 0; index < 14; index += 1) {
+		const particle = document.createElement('span');
+		particle.style.setProperty('--particle-x', `${(index * 37 + 11) % 100}%`);
+		particle.style.setProperty('--particle-delay', `${(index % 7) * -.9}s`);
+		particle.style.setProperty('--particle-duration', `${7 + (index % 5) * 1.4}s`);
+		particle.style.setProperty('--particle-size', `${2 + (index % 3)}px`);
+		atmosphere.append(particle);
+	}
+	document.body.append(atmosphere);
+
+	const heroTitleAccent = document.querySelector('.hero h1 em');
+	if (heroTitleAccent) {
+		const letters = [...heroTitleAccent.textContent];
+		heroTitleAccent.textContent = '';
+		letters.forEach((letter, index) => {
+			const character = document.createElement('span');
+			character.className = 'title-character';
+			character.textContent = letter === ' ' ? '\u00a0' : letter;
+			character.style.setProperty('--character-delay', `${.9 + index * .055}s`);
+			heroTitleAccent.append(character);
+		});
+	}
+
+	const revealTargets = document.querySelectorAll(
+		'.section-heading, .listings-empty, .how-intro, .step, .owners-image, .owners-copy'
+	);
+	revealTargets.forEach((element, index) => {
+		if (!element.hasAttribute('data-reveal')) element.setAttribute('data-reveal', index % 2 ? 'right' : 'left');
+	});
+
+	const revealObserver = new IntersectionObserver((entries, observer) => {
+		entries.forEach((entry) => {
+			if (!entry.isIntersecting) return;
+			entry.target.classList.add('is-visible');
+			observer.unobserve(entry.target);
+		});
+	}, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+
+	const observeRevealTargets = () => {
+		document.querySelectorAll('[data-reveal]:not(.is-visible)').forEach((element) => {
+			revealObserver.observe(element);
+		});
+	};
+	observeRevealTargets();
+
+	const mutationObserver = new MutationObserver(() => {
+		document.querySelectorAll('.property-card:not([data-reveal])').forEach((card, index) => {
+			card.setAttribute('data-reveal', 'up');
+			card.setAttribute('data-reveal-delay', String(index % 3));
+			revealObserver.observe(card);
+			setupCardTilt(card);
+		});
+	});
+	mutationObserver.observe(document.querySelector('#homes'), {
+		childList: true,
+		subtree: true
+	});
+
+	document.querySelectorAll('.property-card').forEach(setupCardTilt);
+
+	function setupCardTilt(card) {
+		card.addEventListener('pointermove', (event) => {
+			if (event.pointerType === 'touch') return;
+			const bounds = card.getBoundingClientRect();
+			const x = (event.clientX - bounds.left) / bounds.width - .5;
+			const y = (event.clientY - bounds.top) / bounds.height - .5;
+			card.style.setProperty('--tilt-x', `${x * 9}deg`);
+			card.style.setProperty('--tilt-y', `${y * -9}deg`);
+			card.style.setProperty('--spot-x', `${(x + .5) * 100}%`);
+			card.style.setProperty('--spot-y', `${(y + .5) * 100}%`);
+			card.classList.add('is-tilting');
+		});
+		card.addEventListener('pointerleave', () => {
+			card.classList.remove('is-tilting');
+			card.style.removeProperty('--tilt-x');
+			card.style.removeProperty('--tilt-y');
+			card.style.removeProperty('--spot-x');
+			card.style.removeProperty('--spot-y');
+		});
+	}
+
+	document.querySelectorAll('.button, .search-button, .purpose-tabs button').forEach((control) => {
+		control.addEventListener('pointermove', (event) => {
+			if (event.pointerType === 'touch') return;
+			const bounds = control.getBoundingClientRect();
+			const x = event.clientX - (bounds.left + bounds.width / 2);
+			const y = event.clientY - (bounds.top + bounds.height / 2);
+			control.style.setProperty('--magnet-x', `${x * .12}px`);
+			control.style.setProperty('--magnet-y', `${y * .12}px`);
+		});
+		control.addEventListener('pointerleave', () => {
+			control.style.removeProperty('--magnet-x');
+			control.style.removeProperty('--magnet-y');
+		});
+		control.addEventListener('pointerdown', (event) => {
+			if (event.pointerType === 'touch') return;
+			const bounds = control.getBoundingClientRect();
+			control.style.setProperty('--ripple-x', `${event.clientX - bounds.left}px`);
+			control.style.setProperty('--ripple-y', `${event.clientY - bounds.top}px`);
+			control.classList.remove('is-rippling');
+			void control.offsetWidth;
+			control.classList.add('is-rippling');
+		});
+	});
+
+	let cursorX = innerWidth / 2;
+	let cursorY = innerHeight / 2;
+	let renderedCursorX = cursorX;
+	let renderedCursorY = cursorY;
+	let scrollFrame = 0;
+
+	window.addEventListener('pointermove', (event) => {
+		cursorX = event.clientX;
+		cursorY = event.clientY;
+	}, { passive: true });
+
+	const updateMotion = () => {
+		renderedCursorX += (cursorX - renderedCursorX) * .12;
+		renderedCursorY += (cursorY - renderedCursorY) * .12;
+		cursorOrb.style.left = `${renderedCursorX}px`;
+		cursorOrb.style.top = `${renderedCursorY}px`;
+
+		const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+		const progress = scrollable > 0 ? Math.min(1, window.scrollY / scrollable) : 0;
+		scrollProgress.style.transform = `scaleX(${progress})`;
+
+		const heroVisual = document.querySelector('.hero-visual');
+		if (heroVisual) {
+			const bounds = heroVisual.getBoundingClientRect();
+			if (bounds.bottom > 0 && bounds.top < window.innerHeight) {
+				const offset = Math.max(-12, Math.min(12, (window.innerHeight / 2 - bounds.top) * -.018));
+				heroVisual.style.setProperty('--hero-y', `${offset}px`);
+			}
+		}
+
+		scrollFrame = requestAnimationFrame(updateMotion);
+	};
+	scrollFrame = requestAnimationFrame(updateMotion);
+
+	window.addEventListener('pagehide', () => {
+		cancelAnimationFrame(scrollFrame);
+		revealObserver.disconnect();
+		mutationObserver.disconnect();
+	}, { once: true });
 }
